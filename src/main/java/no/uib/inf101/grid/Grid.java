@@ -4,8 +4,7 @@ import java.util.ArrayList;
 //import java.util.List;
 import java.util.Iterator;
 
-
-public class Grid<E> implements IGrid<E>{
+public class Grid<E> implements IGrid<E> {
     private E[][] grid;
     private int rows;
     private int cols;
@@ -15,7 +14,7 @@ public class Grid<E> implements IGrid<E>{
         this.grid = (E[][]) new Object[rows][cols];
         this.rows = rows;
         this.cols = cols;
-    
+
     }
 
     public Grid(int rows, int cols, E value) {
@@ -32,7 +31,7 @@ public class Grid<E> implements IGrid<E>{
         int row = pos.row();
         int col = pos.col();
 
-        grid[row][col] = value;        
+        grid[row][col] = value;
     }
 
     @Override
@@ -43,21 +42,21 @@ public class Grid<E> implements IGrid<E>{
                     return true;
                 }
             }
-        } 
+        }
         return false;
     }
 
     @Override
     public Iterator<GridCell<E>> iterator() {
         ArrayList<GridCell<E>> gridValues = new ArrayList<>();
-        for (int row = 0; row < rows;) {
-            for (int col = 0; col < cols;) {
+
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
                 CellPosition pos = new CellPosition(row, col);
                 E value = grid[row][col];
                 gridValues.add(new GridCell<E>(pos, value));
             }
         }
-      
         return gridValues.iterator();
     }
 
