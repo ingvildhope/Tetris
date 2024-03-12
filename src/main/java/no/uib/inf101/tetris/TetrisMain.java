@@ -1,16 +1,34 @@
 package no.uib.inf101.tetris;
 
+//import javax.smartcardio.TerminalFactorySpi;
 import javax.swing.JFrame;
 
-import no.uib.inf101.tetris.view.SampleView;
+import no.uib.inf101.grid.CellPosition;
+import no.uib.inf101.tetris.model.TetrisBoard;
+import no.uib.inf101.tetris.model.TetrisModel;
+import no.uib.inf101.tetris.model.tetromino.RandomTetrominoFactory;
+import no.uib.inf101.tetris.model.tetromino.TetrominoFactory;
+import no.uib.inf101.tetris.view.TetrisView;
 
 
 public class TetrisMain {
   public static final String WINDOW_TITLE = "INF101 Tetris";
+  public static final int cellSize = 20;
+  public static final int margin = 2; 
   
   public static void main(String[] args) {
-    SampleView view = new SampleView();
+    TetrisBoard board = new TetrisBoard(20, 10);
+    TetrominoFactory tetrominoFactory = new RandomTetrominoFactory();
 
+    board.set(new CellPosition(0, 0), 'g');
+    board.set(new CellPosition(0, 9), 'y');
+    board.set(new CellPosition(19, 0), 'r');
+    board.set(new CellPosition(19, 9), 'b');
+
+    TetrisModel model = new TetrisModel(board, tetrominoFactory);
+    TetrisView view = new TetrisView(model, cellSize, margin);
+
+    
     // The JFrame is the "root" application window.
     // We here set som properties of the main window, 
     // and tell it to display our tetrisView

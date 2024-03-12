@@ -19,9 +19,14 @@ public class Grid<E> implements IGrid<E> {
 
     public Grid(int rows, int cols, E value) {
         this(rows, cols);
+        initializeBoard(rows, cols, value);
+    }
+
+    private void initializeBoard(int rows, int cols, E value){
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
-                grid[row][col] = value;
+                CellPosition pos = new CellPosition(row, col);
+                set(pos, value);
             }
         }
     }
