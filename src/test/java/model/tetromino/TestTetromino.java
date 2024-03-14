@@ -121,4 +121,29 @@ public class TestTetromino {
     assertEquals(objs3.get(0), new GridCell(pos3, 'L'));
     assertEquals(objs4.get(0), new GridCell(pos4, 'I'));
   }
+
+  @Test
+    public void testRotateTetrominoT() {
+      // Opprett en T-brikke
+      CellPosition position = new CellPosition(0, 0);
+      boolean[][] shape = {
+        {false, false, false},
+        {true, true, true},
+        {false, true, false}
+      };
+      Tetromino tTetromino = new Tetromino('T', shape, position);
+
+      // Roter T-brikken med klokken en gang
+      Tetromino rotatedTetromino = tTetromino.rotatedCopy();
+
+      // Forventet resultat etter en rotasjon
+      boolean[][] expectedShape = {
+        {false, true, false},
+        {false, true, true},
+        {false, true, false}
+      };
+      Tetromino expectedTetromino = new Tetromino('T', expectedShape, position);
+      // Sammenlign den roterte brikken med forventet resultat
+      assertEquals(expectedTetromino, rotatedTetromino);
+    }
 }

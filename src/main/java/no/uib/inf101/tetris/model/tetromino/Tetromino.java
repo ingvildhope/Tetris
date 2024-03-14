@@ -15,7 +15,7 @@ public class Tetromino implements Iterable<GridCell<Character>>{
   private boolean[][] shape;
   private CellPosition position;
 
-  private Tetromino(char symbol, boolean[][] shape, CellPosition position) {
+  public Tetromino(char symbol, boolean[][] shape, CellPosition position) {
     this.symbol = symbol;
     this.shape = shape;
     this.position = position;
@@ -136,5 +136,24 @@ public class Tetromino implements Iterable<GridCell<Character>>{
     }
 
     return cells.iterator();
+  }
+
+  public Tetromino rotatedCopy(){
+    int rows = shape.length;
+    int cols = shape[0].length;
+    boolean[][] rotatedShape = new boolean[cols][rows];
+
+    for (int row = 0; row < rows; row++) {
+      for (int col = 0; col <cols; col++) {
+        int oldRow = col;
+        int oldCol = rows - 1 - row;
+        rotatedShape[row][col] = shape[oldRow][oldCol];
+      
+      }
+    }
+
+    Tetromino rotatedTetro = new Tetromino(symbol, rotatedShape, position);
+
+    return rotatedTetro;
   }
 }

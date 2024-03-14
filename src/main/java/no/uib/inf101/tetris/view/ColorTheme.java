@@ -21,5 +21,11 @@ public interface ColorTheme {
    * @return the background color. 
    */
   Color getBackgroundColor();
+
+  /**
+   * 
+   * @return the color of the screen when game over.
+   */
+  Color getGameOverColor();
   
 } 

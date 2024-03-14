@@ -35,5 +35,11 @@ public class DefaultColorTheme implements ColorTheme{
     Color color = Color.MAGENTA;
     return color;
   }
+
+  @Override
+  public Color getGameOverColor() {
+    Color color = new Color(0, 0, 0, 180);
+    return color;
+  }
   
 }

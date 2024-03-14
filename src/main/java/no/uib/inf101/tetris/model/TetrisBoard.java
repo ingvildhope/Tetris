@@ -2,6 +2,7 @@ package no.uib.inf101.tetris.model;
 
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;
+//import no.uib.inf101.grid.GridDimension;
 
 public class TetrisBoard extends Grid<Character> {
 
@@ -19,7 +20,7 @@ public class TetrisBoard extends Grid<Character> {
 
             output += "\n";
         }
-        
+
         return output.trim();
     }
 }

@@ -5,11 +5,13 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.Graphics;
+import java.awt.Font;
 
 import javax.swing.JPanel;
 
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
+import no.uib.inf101.tetris.model.GameState;
 
 
 public class TetrisView extends JPanel {
@@ -40,6 +42,18 @@ public class TetrisView extends JPanel {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
         drawGame(g2);
+
+        if (viewableTetrisModel.getGameState() == GameState.GAME_OVER) {
+            g2.setColor(colorTheme.getGameOverColor());
+            g2.fillRect(0, 0, preferredWidth, preferredHeight);
+            
+            int fontSize = preferredWidth / 8;
+            Font font = new Font("Arial", Font.BOLD, fontSize);
+
+            g2.setColor(Color.RED);
+            g2.setFont(font);
+            Inf101Graphics.drawCenteredString(g2, "Game\nOver", 0, 0, preferredWidth, preferredHeight);
+        }
     }
 
     private void drawGame(Graphics2D g2) {
