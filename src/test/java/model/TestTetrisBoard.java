@@ -17,11 +17,58 @@ public class TestTetrisBoard {
     board.set(new CellPosition(2, 0), 'r');
     board.set(new CellPosition(2, 3), 'b');
     String expected = String.join("\n", new String[] {
-        "g--y",
-        "----",
-        "r--b"
+      "g--y",
+      "----",
+      "r--b"
     });
     assertEquals(expected, board.prettyString());
   }
 
+  @Test
+  public void testRemoveFullRows() {
+    TetrisBoard board = getTetrisBoardWithContents(new String[] {
+      "-T",
+      "TT",
+      "LT",
+      "L-",
+      "LL"
+    });
+    assertEquals(3, board.removeFullRows());
+    String expected = String.join("\n", new String[] {
+      "--",
+      "--",
+      "--",
+      "-T",
+      "L-"
+    });
+    assertEquals(expected, board.prettyString());
+  }
+
+  @Test
+  public void testRemoveFullRowsWithTopRowRemoved() {
+    TetrisBoard board = getTetrisBoardWithContents(new String[] { "--", "-T", "TT", "LT", "L-" });
+    assertEquals(2, board.removeFullRows());
+    String expected = String.join("\n", new String[] { "--", "--", "--", "-T", "L-" });
+    assertEquals(expected, board.prettyString());
+  }
+
+  @Test
+  public void testRemoveFullRowsWithDifferentWidth() {
+    TetrisBoard board = getTetrisBoardWithContents(new String[] { "-T", "TT", "LT", "L-" });
+    assertEquals(2, board.removeFullRows());
+    String expected = String.join("\n", new String[] { "--", "--", "-T", "L-" });
+    assertEquals(expected, board.prettyString());
+  }
+
+  private TetrisBoard getTetrisBoardWithContents(String[] contents) {
+    int rows = contents.length;
+    int cols = contents[0].length();
+    TetrisBoard board = new TetrisBoard(rows, cols);
+    for (int row = 0; row < rows; row++) {
+      for (int col = 0; col < cols; col++) {
+        board.set(new CellPosition(row, col), contents[row].charAt(col));
+      }
+    }
+    return board;
+  }
 }

@@ -21,5 +21,4 @@ public class CellPositionToPixelConverterTest {
     Rectangle2D expected = new Rectangle2D.Double(214, 129, 47.5, 40);
     assertEquals(expected, converter.getBoundsForCell(new CellPosition(1, 2)));
   }
-
 }

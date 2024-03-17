@@ -11,11 +11,9 @@ import org.junit.jupiter.api.Test;
 import model.tetromino.PatternedTetrominoFactory;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
-//import no.uib.inf101.tetris.controller.ControllableTetrisModel;
 import no.uib.inf101.tetris.model.TetrisBoard;
 import no.uib.inf101.tetris.model.TetrisModel;
 import no.uib.inf101.tetris.model.tetromino.Tetromino;
-//import no.uib.inf101.tetris.model.tetromino.Tetromino;
 import no.uib.inf101.tetris.model.tetromino.TetrominoFactory;
 import no.uib.inf101.tetris.view.ViewableTetrisModel;
 
@@ -101,41 +99,22 @@ public class TestTetrisModel {
   }
 
   @Test
-  public void testDropTetromino(){
-    TetrisBoard board = new TetrisBoard(19, 9);
+  public void testClockTick() {
+    TetrisBoard board = new TetrisBoard(20, 10);
     TetrominoFactory factory = new PatternedTetrominoFactory("T");
     TetrisModel model = new TetrisModel(board, factory);
 
-    //CellPosition position = new CellPosition(0, 0);
-    CellPosition dropPosition = new CellPosition(19, 0);
-    boolean[][] tShape = {
-      {false, false, false},
-      {true, true, true},
-      {false, true, false}
-    };
+    model.moveTetromino(1, 0);
+    model.clockTick();
 
-    //Tetromino tetro = new Tetromino('T', tShape, position);
-    Tetromino droppedTetro = new Tetromino('T', tShape, dropPosition);
-    model.dropTetromino();
-    List<CellPosition> cells = new ArrayList<>();
-    List<CellPosition> tiles = new ArrayList<>();
+    StringBuilder boardStringBuilder = new StringBuilder();
 
-    boolean val = true;
-    for (GridCell<Character> tile: droppedTetro) {
-      tiles.add(tile.pos());
+    for (GridCell<Character> cell : model.getTilesOnBoard()) {
+      boardStringBuilder.append(cell.value());
     }
 
-    for (GridCell<Character> cell: model.getFallingTiles()) {
-      
-      cells.add(cell.pos());
-      if (!tiles.contains(cell.pos())) {
-        //assertFalse(false);
-        val = false;
-        break;
-      }
-    
-    }
+    String boardString = boardStringBuilder.toString();
 
-    assertTrue(val);
+    assertTrue(boardString.contains("T"));
   }
 }

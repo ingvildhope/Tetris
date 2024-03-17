@@ -21,5 +21,4 @@ public class DefaultColorThemeTest {
     assertEquals(Color.RED, colors.getCellColor('r'));
     assertThrows(IllegalArgumentException.class, () -> colors.getCellColor('\n'));
   }
-
 }
